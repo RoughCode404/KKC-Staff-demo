@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K.K.C. & Sons — Staff Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F3EE; --surface:#FFFFFF; --ink:#291A1F; --muted:#83757A; --line:#E9E1D8;
+  --arakku:#14606B; --arakku-deep:#0B3B43; --arakku-tint:#E4F0F1;
+  --gold:#C6972F; --gold-deep:#8F6B1B; --gold-soft:#F5EBD3;
+  --peacock:#14606B; --peacock-tint:#E4F0F1;
+  --green:#2E7D4F; --green-tint:#E7F2EB;
+  --red:#B3402A; --red-tint:#F9E9E5;
+  --amber:#A9781C; --amber-tint:#F7EFDC;
+  --radius:14px; --shadow:0 1px 2px rgba(41,26,31,.05),0 8px 24px -12px rgba(41,26,31,.12);
+  --zari:linear-gradient(90deg,#8F6B1B,#E7C566 40%,#C6972F 60%,#8F6B1B);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:15px}
+body{font-family:'Manrope','Noto Sans Tamil',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body.ta{font-family:'Noto Sans Tamil','Manrope',sans-serif}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--peacock);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ── Layout ── */
+.app{display:flex;min-height:100vh}
+.sidebar{width:248px;flex:none}
+.main{flex:1}
+.sidebar{background:var(--arakku-deep);color:#F3E6DA;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40}
+.main{display:flex;flex-direction:column;min-width:0}
+
+/* ── Sidebar ── */
+.brand{padding:22px 20px 18px;border-bottom:1px solid rgba(243,230,218,.14)}
+.monogram{width:42px;height:42px;border-radius:10px;background:var(--zari);color:var(--arakku-deep);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:1.05rem;letter-spacing:.02em;margin-bottom:10px}
+.brand h1{font-family:Fraunces,serif;font-size:1.12rem;font-weight:600;letter-spacing:.01em}
+.brand .host{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.68rem;font-weight:600;letter-spacing:.04em;color:#D9BFA9;background:rgba(0,0,0,.22);padding:4px 9px;border-radius:99px}
+.brand .host::before{content:"";width:6px;height:6px;border-radius:50%;background:#7FBF8E}
+.nav{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:9px;color:#D9C9C0;font-weight:600;font-size:.9rem;position:relative;text-align:left;transition:background .15s,color .15s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.active{background:rgba(255,255,255,.09);color:#fff}
+.nav button.active::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--zari)}
+.nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.side-foot{padding:16px 20px;border-top:1px solid rgba(243,230,218,.14);font-size:.72rem;color:#C4A896;line-height:1.5}
+
+/* ── Topbar ── */
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 26px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hamburger{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;border:1px solid var(--line);transition:background .15s}
+.hamburger:hover{background:var(--bg)}
+.hamburger svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.page-title{font-family:Fraunces,serif;font-size:1.28rem;font-weight:600}
+body.ta .page-title{font-family:'Noto Sans Tamil',sans-serif;font-weight:700;font-size:1.15rem}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{padding:5px 13px;border-radius:99px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--arakku);color:#fff}
+.seg.lang button.on{background:var(--peacock)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--arakku-tint);color:var(--arakku);display:grid;place-items:center;font-weight:800;font-size:.8rem;border:1px solid #EAD3D8}
+.role-note{display:none;font-size:.74rem;font-weight:700;color:var(--amber);background:var(--amber-tint);padding:5px 11px;border-radius:99px}
+body.staff .role-note{display:inline-block}
+
+/* ── Content ── */
+.content{padding:26px;display:none;flex-direction:column;gap:22px;max-width:1240px;width:100%;margin:0 auto}
+.content.visible{display:flex}
+.sec-title{font-family:Fraunces,serif;font-size:1.02rem;font-weight:600;display:inline-block;padding-bottom:7px;position:relative}
+body.ta .sec-title{font-family:'Noto Sans Tamil',sans-serif;font-weight:700}
+.sec-title::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:2px;background:var(--zari);border-radius:2px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-sub{font-size:.8rem;color:var(--muted);font-weight:500}
+
+/* ── Cards / stats ── */
+.grid{display:grid;gap:16px}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.stat .lbl{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+body.ta .stat .lbl{letter-spacing:0;text-transform:none;font-size:.8rem}
+.stat .val{font-family:Fraunces,serif;font-size:1.7rem;font-weight:700;margin-top:6px}
+.stat .sub{font-size:.76rem;color:var(--muted);margin-top:5px;font-weight:600}
+.stat .sub.up{color:var(--green)}
+.stat .sub.warn{color:var(--red)}
+body.staff .fin{display:none!important}
+.staff-only{display:none}
+body.staff .staff-only{display:block}
+
+/* ── Badges / chips ── */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-stock{background:var(--green-tint);color:var(--green)}
+.b-reserved{background:var(--amber-tint);color:var(--amber)}
+.b-sold{background:var(--peacock-tint);color:var(--peacock)}
+.b-damaged{background:var(--red-tint);color:var(--red)}
+.b-open{background:var(--peacock-tint);color:var(--peacock)}
+.b-partial{background:var(--amber-tint);color:var(--amber)}
+.b-done{background:var(--green-tint);color:var(--green)}
+.b-overdue{background:var(--red-tint);color:var(--red)}
+.tag-chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.8rem;background:var(--gold-soft);border:1px solid #E5D3A2;color:var(--gold-deep);padding:4px 10px 4px 6px;border-radius:8px}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:1px solid rgba(0,0,0,.12)}
+
+/* ── Tables ── */
+.tbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:640px}
+th{text-align:left;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:13px 16px;border-bottom:1px solid var(--line);background:#FBF9F6}
+body.ta th{letter-spacing:0;text-transform:none;font-size:.76rem}
+td{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.rowbtn{cursor:pointer;transition:background .12s}
+tr.rowbtn:hover{background:#FBF7F1}
+.num{font-variant-numeric:tabular-nums}
+.mut{color:var(--muted);font-weight:500;font-size:.78rem}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:9px;font-weight:700;font-size:.82rem;transition:transform .1s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--arakku);color:#fff}
+.btn-p:hover{background:#0F4B54}
+.btn-o{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn-o:hover{border-color:#D5C9BC}
+.btn-s{padding:5px 11px;font-size:.76rem}
+
+/* ── Progress ── */
+.prog{height:7px;background:var(--line);border-radius:99px;overflow:hidden;min-width:90px}
+.prog i{display:block;height:100%;background:var(--zari);border-radius:99px}
+.prog.teal i{background:var(--peacock)}
+
+/* ── Charts ── */
+.chart-card{padding:20px 22px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.74rem;font-weight:700;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* ── Alerts list ── */
+.alist{display:flex;flex-direction:column;gap:11px}
+.alist .a{display:flex;gap:11px;align-items:flex-start;font-size:.83rem;font-weight:600;line-height:1.45}
+.alist .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+
+/* ── Modal ── */
+.overlay{position:fixed;inset:0;background:rgba(41,26,31,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 18px;z-index:80;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:18px;max-width:640px;width:100%;box-shadow:0 24px 64px -16px rgba(41,26,31,.4);animation:pop .18s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.modal-head{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-family:Fraunces,serif;font-size:1.1rem;font-weight:600;flex:1}
+.x{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);font-size:1rem;color:var(--muted)}
+.modal-body{padding:22px 24px;display:flex;flex-direction:column;gap:18px}
+.journey{position:relative;padding-left:26px;display:flex;flex-direction:column;gap:16px}
+.journey::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--zari);border-radius:2px}
+.jstep{position:relative;font-size:.84rem;line-height:1.5}
+.jstep::before{content:"";position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--gold-soft)}
+.jstep b{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+body.ta .jstep b{letter-spacing:0;text-transform:none}
+.costbox{background:#FBF8F3;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.costbox .row{display:flex;justify-content:space-between;font-size:.84rem;font-weight:600;padding:5px 0}
+.costbox .row.total{border-top:1px dashed #D9CDBC;margin-top:6px;padding-top:10px;font-weight:800}
+.profit-line{display:flex;justify-content:space-between;align-items:center;background:var(--green-tint);border-radius:10px;padding:12px 16px;font-weight:800;color:var(--green)}
+.qr{border-radius:8px;background:#fff;border:1px solid var(--line);padding:5px}
+
+/* ── Form fields ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select{padding:9px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);background:var(--surface)}
+.field input:focus,.field select:focus{outline:2px solid var(--peacock);outline-offset:1px;border-color:var(--peacock)}
+.field input[type=checkbox]{width:18px;height:18px;padding:0;border:none}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+
+/* ── Toast ── */
+.toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:99}
+.toast{background:var(--ink);color:#fff;font-size:.82rem;font-weight:600;padding:11px 18px;border-radius:99px;box-shadow:var(--shadow);animation:pop .2s ease}
+
+/* ── Filters ── */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:.77rem;font-weight:700;color:var(--muted)}
+.filters button.on{background:var(--arakku);border-color:var(--arakku);color:#fff}
+
+/* ── Motion & hover polish ── */
+.brand{position:relative}
+.side-close{position:absolute;top:16px;right:14px;width:32px;height:32px;border-radius:8px;border:1px solid rgba(243,230,218,.28);color:#E9D6C6;display:grid;place-items:center;transition:background .15s,transform .15s}
+.side-close:hover{background:rgba(255,255,255,.12);transform:rotate(90deg)}
+.sidebar{transition:margin-left .25s ease,transform .2s ease}
+@media(min-width:861px){.app.collapsed .sidebar{margin-left:-248px}}
+.content.visible{animation:pageIn .32s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.grid .card{animation:pageIn .4s ease both}
+.grid .card:nth-child(2){animation-delay:.06s}.grid .card:nth-child(3){animation-delay:.12s}.grid .card:nth-child(4){animation-delay:.18s}
+.card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 4px 10px rgba(41,26,31,.06),0 20px 38px -16px rgba(41,26,31,.2);border-color:#DFD2C2}
+tr.rowbtn:hover td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+tr:hover .tag-chip{transform:scale(1.05);box-shadow:0 3px 10px -3px rgba(143,107,27,.45)}
+.tag-chip{transition:transform .15s,box-shadow .15s}
+tr:hover .badge{transform:scale(1.06)}
+.badge{transition:transform .12s}
+.btn{transition:transform .12s,box-shadow .18s,background .15s}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 7px 16px -5px rgba(41,26,31,.38)}
+.btn-o:hover{background:#FBF7F1;transform:translateY(-1px)}
+.nav svg{transition:transform .15s}
+.nav button:hover svg{transform:translateX(2px) scale(1.06)}
+.monogram{position:relative;overflow:hidden}
+.monogram::after{content:"";position:absolute;top:-30%;left:-70%;width:45%;height:160%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-70%}75%,100%{left:140%}}
+.prog i{transition:width .5s ease}
+/* ── Activity log ── */
+.act-card{padding:6px 0}
+.act{display:flex;gap:14px;padding:15px 22px;border-bottom:1px solid var(--line);align-items:flex-start;transition:background .15s,transform .15s}
+.act:last-child{border-bottom:none}
+.act:hover{background:#FBF7F1}
+.act .who{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:.74rem;color:#fff;box-shadow:0 3px 8px -3px rgba(41,26,31,.4)}
+.act .txt{font-size:.85rem;font-weight:600;line-height:1.55;flex:1;min-width:0}
+.act .txt .detail{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+.act .when{font-size:.71rem;color:var(--muted);font-weight:700;white-space:nowrap;margin-top:4px}
+.act-chip{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-left:8px;vertical-align:1px}
+.role-note.vportal{display:inline-block;color:var(--green);background:var(--green-tint)}
+
+/* ── Responsive ── */
+@media(max-width:1020px){.grid.c4{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;transform:translateX(-100%);transition:transform .2s ease}
+  .sidebar.open{transform:none;box-shadow:0 0 0 100vmax rgba(41,26,31,.4)}
+  .hamburger{display:grid;place-items:center}
+  .content{padding:18px}
+  .grid.c2,.grid.c3{grid-template-columns:1fr}
+  .topbar{padding:12px 16px;flex-wrap:wrap}
+  .page-title{font-size:1.08rem}
+}
+@media(max-width:560px){.grid.c4{grid-template-columns:1fr 1fr}.stat .val{font-size:1.4rem}}
+</style>
+</head>
+<body class="staff">
+<div class="app">
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <button class="side-close" id="sideClose" aria-label="Close sidebar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="monogram">KKC</div>
+    <h1>K.K.C. &amp; Sons</h1>
+    <span class="host">kkcsons.silkerp.in</span>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-foot" data-i18n="foot">Signed in: Ramesh D. (Staff)<br>ERP demo · sample data</div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+  <header class="topbar">
+    <button class="hamburger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <span class="page-title" id="pageTitle">Dashboard</span>
+    <span class="role-note" data-i18n="staffNote">Staff view — financials hidden</span>
+    <div class="top-right">
+      <div class="seg lang" role="group" aria-label="Language">
+        <button id="langEn" class="on">EN</button><button id="langTa">தமிழ்</button>
+      </div>
+      <div class="avatar" id="avatar">RD</div>
+    </div>
+  </header>
+
+  <!-- ── DASHBOARD ── -->
+  <section class="content visible" id="pg-dashboard">
+    <div class="grid c4">
+      <div class="card stat fin"><div class="lbl" data-i18n="revenue">Revenue · June</div><div class="val num">₹4,82,500</div><div class="sub up">▲ 12% <span data-i18n="vsMay">vs May</span></div></div>
+      <div class="card stat fin"><div class="lbl" data-i18n="profit">Profit · June</div><div class="val num">₹1,12,300</div><div class="sub up">23.3% <span data-i18n="margin">margin</span></div></div>
+      <div class="card stat fin"><div class="lbl" data-i18n="outstanding">Receivables</div><div class="val num" id="statOutstanding">₹1,86,400</div><div class="sub warn">₹52,000 <span data-i18n="over60">over 60 days</span></div></div>
+      <div class="card stat"><div class="lbl" data-i18n="stock">Sarees in stock</div><div class="val num">38</div><div class="sub"><span class="fin">₹2,11,000 <span data-i18n="atCost">at cost</span> · </span>5 <span data-i18n="reservedL">reserved</span></div></div>
+      <div class="card stat staff-only"><div class="lbl" data-i18n="pendingB">Batches with looms</div><div class="val num">3</div><div class="sub warn">1 <span data-i18n="overdueL">overdue</span></div></div>
+      <div class="card stat staff-only"><div class="lbl" data-i18n="toDispatch">Orders to dispatch</div><div class="val num">2</div><div class="sub">10 <span data-i18n="sareesL">sarees</span></div></div>
+      <div class="card stat staff-only"><div class="lbl" data-i18n="lowStock">Low-stock materials</div><div class="val num">2</div><div class="sub warn" data-i18n="zariLow">Zari &amp; dye below limit</div></div>
+    </div>
+
+    <div class="grid c2">
+      <div class="card chart-card fin">
+        <div class="sec-head"><span class="sec-title" data-i18n="revTrend">Revenue &amp; profit — last 6 months</span></div>
+        <div id="barChart" style="margin-top:14px"></div>
+        <div class="legend"><span><i style="background:var(--arakku)"></i><span data-i18n="revenueL">Revenue</span></span><span><i style="background:var(--gold)"></i><span data-i18n="profitL">Profit</span></span></div>
+      </div>
+      <div class="card chart-card">
+        <div class="sec-head"><span class="sec-title" data-i18n="stockMix">Finished stock by status</span></div>
+        <div style="display:flex;align-items:center;gap:24px;margin-top:14px;flex-wrap:wrap">
+          <div id="donut"></div>
+          <div class="legend" style="flex-direction:column;align-items:flex-start;gap:9px">
+            <span><i style="background:var(--green)"></i><span data-i18n="inStock">In stock</span> · 33</span>
+            <span><i style="background:var(--amber)"></i><span data-i18n="reserved">Reserved</span> · 5</span>
+            <span><i style="background:var(--peacock)"></i><span data-i18n="soldMo">Sold this month</span> · 21</span>
+            <span><i style="background:var(--red)"></i><span data-i18n="damaged">Damaged</span> · 1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid c2">
+      <div class="card">
+        <div class="sec-head"><span class="sec-title" data-i18n="alerts">Needs attention</span></div>
+        <div class="alist" style="margin-top:14px">
+          <div class="a"><span class="dot" style="background:var(--red)"></span><span><b>B-1041</b> — Murugan K. · <span data-i18n="al1">batch overdue by 5 days (7 of 10 received)</span></span></div>
+          <div class="a"><span class="dot" style="background:var(--amber)"></span><span><span data-i18n="al2">Gold zari stock at 1.8 kg — below the 2 kg limit</span></span></div>
+          <div class="a fin"><span class="dot" style="background:var(--amber)"></span><span>Sri Meenakshi Silks — <span data-i18n="al3">₹52,000 unpaid for 63 days</span></span></div>
+          <div class="a"><span class="dot" style="background:var(--peacock)"></span><span><b>ORD-2044</b> — Annam Textiles · <span data-i18n="al4">delivery due in 3 days, 0 of 6 packed</span></span></div>
+        </div>
+      </div>
+      <div class="card fin">
+        <div class="sec-head"><span class="sec-title" data-i18n="aging">Receivables aging</span></div>
+        <div style="display:flex;flex-direction:column;gap:13px;margin-top:16px" id="aging"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SAREES ── -->
+  <section class="content" id="pg-sarees">
+    <div class="sec-head">
+      <div><span class="sec-title" data-i18n="fgInv">Finished saree inventory</span><div class="sec-sub" data-i18n="fgSub">Tap any saree to trace its full journey — loom to buyer</div></div>
+    </div>
+    <div class="filters" id="sareeFilters"></div>
+    <div class="tbl-wrap"><table id="sareeTbl">
+      <thead><tr><th data-i18n="thTag">Tag</th><th data-i18n="thDesign">Design</th><th data-i18n="thColor">Color</th><th data-i18n="thWorker">Worker</th><th data-i18n="thRecd">Received</th><th data-i18n="thStatus">Status</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <!-- ── PRODUCTION ── -->
+  <section class="content" id="pg-production">
+    <div class="sec-head">
+      <div><span class="sec-title" data-i18n="prodB">Production batches</span><div class="sec-sub" data-i18n="prodSub">Sarees return incrementally — receive them as they arrive</div></div>
+      <button class="btn btn-p btn-s" id="btnNewBatch">+ <span data-i18n="newBatch">Issue new batch</span></button>
+    </div>
+    <div class="tbl-wrap"><table id="batchTbl">
+      <thead><tr><th data-i18n="thBatch">Batch</th><th data-i18n="thWorker">Worker</th><th data-i18n="thDesign">Design</th><th data-i18n="thDue">Due</th><th data-i18n="thProgress">Received / expected</th><th class="fin" data-i18n="thMat">Material cost</th><th data-i18n="thStatus">Status</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <!-- ── ORDERS ── -->
+  <section class="content" id="pg-orders">
+    <div class="sec-head">
+      <div><span class="sec-title" data-i18n="buyerOrders">Buyer orders</span><div class="sec-sub" data-i18n="orderSub">Partial dispatch supported — every dispatch raises its own invoice</div></div>
+      <button class="btn btn-p btn-s" id="btnNewOrder">+ <span data-i18n="newOrder">New order</span></button>
+    </div>
+    <div class="tbl-wrap"><table id="orderTbl">
+      <thead><tr><th data-i18n="thOrder">Order</th><th data-i18n="thBuyer">Buyer</th><th data-i18n="thDate">Order date</th><th data-i18n="thItems">Dispatched / ordered</th><th data-i18n="thValue">Value</th><th data-i18n="thStatus">Status</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <!-- ── BUYERS ── -->
+  <section class="content" id="pg-buyers">
+    <div class="sec-head">
+      <div><span class="sec-title" data-i18n="buyers">Buyers</span><div class="sec-sub" data-i18n="buyerSub">Tap a buyer to open their ledger — invoices, payments, running balance</div></div>
+      <button class="btn btn-p btn-s" id="btnAddBuyer">+ <span data-i18n="addBuyer">Add buyer</span></button>
+    </div>
+    <div class="tbl-wrap"><table id="buyerTbl">
+      <thead><tr><th data-i18n="thBuyer">Buyer</th><th data-i18n="thCity">City</th><th data-i18n="thTerms">Terms</th><th class="fin" data-i18n="thBought">Bought (yr)</th><th data-i18n="thOut">Outstanding</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <!-- ── WORKERS ── -->
+  <section class="content" id="pg-workers">
+    <div class="sec-head">
+      <div><span class="sec-title" data-i18n="workers">Workers</span><div class="sec-sub" data-i18n="workerSub">Wage ledger — earned as sarees arrive, advances tracked against work</div></div>
+      <button class="btn btn-p btn-s" id="btnAddWorker">+ <span data-i18n="addWorker">Add worker</span></button>
+    </div>
+    <div class="tbl-wrap"><table id="workerTbl">
+      <thead><tr><th data-i18n="thWorker">Worker</th><th data-i18n="thPhone">Phone</th><th data-i18n="thActive">Active batch</th><th data-i18n="thEarned">Earned (yr)</th><th data-i18n="thPaid">Paid</th><th data-i18n="thBalance">Balance</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <!-- ── MATERIALS ── -->
+  <section class="content" id="pg-materials">
+    <div class="sec-head">
+      <div><span class="sec-title" data-i18n="rawMat">Raw materials</span><div class="sec-sub" data-i18n="matSub">Weighted-average cost · alerts fire below the stock limit</div></div>
+      <button class="btn btn-p btn-s" id="btnNewPurchase">+ <span data-i18n="newPurchase">Record purchase</span></button>
+    </div>
+    <div class="tbl-wrap"><table id="matTbl">
+      <thead><tr><th data-i18n="thMaterial">Material</th><th data-i18n="thType">Type</th><th data-i18n="thStock2">In stock</th><th class="fin" data-i18n="thAvg">Avg cost</th><th class="fin" data-i18n="thWorth">Stock value</th><th data-i18n="thStatus">Status</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══ MODAL ══ -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button class="x" id="modalX" aria-label="Close">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ═══════════ SAMPLE DATA ═══════════ */
+const DESIGNS={ "KD-101":"Peacock Zari Border","KD-102":"Temple Border Classic","KD-104":"Vanasingaram","KD-107":"Kattam Checks","KD-110":"Mango Butta" };
+const COLORS={ BGRED001:["Arakku Red","#7C2136"],BGBLUE004:["MS Blue","#274C8A"],BGGREEN021:["Emerald","#1F6B4A"],BGYEL009:["Mustard","#C99A2C"],BGSAN002:["Sandal","#D9B98A"] };
+let SAREES=[
+ {tag:"SR-000231",d:"KD-101",c:"BGRED001",w:"Murugan K.",b:"B-1041",date:"28 Jun",st:"stock",cost:5450},
+ {tag:"SR-000232",d:"KD-101",c:"BGRED001",w:"Murugan K.",b:"B-1041",date:"28 Jun",st:"reserved",cost:5450,order:"ORD-2044"},
+ {tag:"SR-000229",d:"KD-101",c:"BGBLUE004",w:"Murugan K.",b:"B-1041",date:"24 Jun",st:"sold",cost:5450,price:8200,buyer:"Sri Meenakshi Silks",inv:"INV-2026-00214",disp:"26 Jun"},
+ {tag:"SR-000226",d:"KD-104",c:"BGGREEN021",w:"Selvi R.",b:"B-1042",date:"21 Jun",st:"sold",cost:6800,price:10500,buyer:"Kaveri Fabrics",inv:"INV-2026-00209",disp:"22 Jun"},
+ {tag:"SR-000225",d:"KD-104",c:"BGYEL009",w:"Selvi R.",b:"B-1042",date:"21 Jun",st:"stock",cost:6800},
+ {tag:"SR-000224",d:"KD-104",c:"BGRED001",w:"Selvi R.",b:"B-1042",date:"20 Jun",st:"stock",cost:6800},
+ {tag:"SR-000221",d:"KD-102",c:"BGSAN002",w:"Palanisamy V.",b:"B-1043",date:"18 Jun",st:"reserved",cost:4900,order:"ORD-2045"},
+ {tag:"SR-000220",d:"KD-102",c:"BGSAN002",w:"Palanisamy V.",b:"B-1043",date:"18 Jun",st:"stock",cost:4900},
+ {tag:"SR-000219",d:"KD-102",c:"BGBLUE004",w:"Palanisamy V.",b:"B-1043",date:"16 Jun",st:"damaged",cost:4900},
+ {tag:"SR-000217",d:"KD-107",c:"BGGREEN021",w:"Arumugam S.",b:"B-1045",date:"12 Jun",st:"sold",cost:3900,price:6100,buyer:"Annam Textiles",inv:"INV-2026-00201",disp:"14 Jun"},
+ {tag:"SR-000216",d:"KD-107",c:"BGYEL009",w:"Arumugam S.",b:"B-1045",date:"12 Jun",st:"stock",cost:3900},
+ {tag:"SR-000215",d:"KD-107",c:"BGRED001",w:"Arumugam S.",b:"B-1045",date:"11 Jun",st:"stock",cost:3900},
+];
+let BATCHES=[
+ {id:"B-1041",w:"Murugan K.",d:"KD-101",due:"02 Jul",exp:10,rec:7,mat:54500,st:"overdue"},
+ {id:"B-1043",w:"Palanisamy V.",d:"KD-102",due:"15 Jul",exp:12,rec:4,mat:58800,st:"open"},
+ {id:"B-1044",w:"Kavitha M.",d:"KD-110",due:"24 Jul",exp:6,rec:0,mat:31200,st:"open"},
+ {id:"B-1042",w:"Selvi R.",d:"KD-104",due:"20 Jun",exp:8,rec:8,mat:54400,st:"done"},
+ {id:"B-1045",w:"Arumugam S.",d:"KD-107",due:"12 Jun",exp:10,rec:10,mat:39000,st:"done"},
+];
+const ORDERS=[
+ {id:"ORD-2043",buyer:"Sri Meenakshi Silks",date:"14 Jun",qty:12,disp:8,val:98400,st:"partial"},
+ {id:"ORD-2044",buyer:"Annam Textiles",date:"24 Jun",qty:6,disp:0,val:49800,st:"open"},
+ {id:"ORD-2045",buyer:"Thangam Stores",date:"27 Jun",qty:4,disp:0,val:33600,st:"open"},
+ {id:"ORD-2041",buyer:"Kaveri Fabrics",date:"02 Jun",qty:10,disp:10,val:105000,st:"done"},
+];
+let BUYERS=[
+ {n:"Sri Meenakshi Silks",city:"Madurai",terms:"30 days",bought:612000,out:98400,ledger:[
+   ["02 May","Invoice","INV-2026-00188",52000],["14 May","Payment · UPI","PAY-0341",-30000],
+   ["26 Jun","Invoice","INV-2026-00214",65600],["01 Jul","Payment · Bank","PAY-0358",10800]]},
+ {n:"Annam Textiles",city:"Erode",terms:"15 days",bought:388000,out:36000,ledger:[
+   ["14 Jun","Invoice","INV-2026-00201",61000],["20 Jun","Payment · Cash","PAY-0349",-25000]]},
+ {n:"Kaveri Fabrics",city:"Coimbatore",terms:"Advance",bought:471000,out:0,ledger:[
+   ["22 Jun","Invoice","INV-2026-00209",105000],["22 Jun","Payment · Bank","PAY-0352",-105000]]},
+ {n:"Thangam Stores",city:"Salem",terms:"30 days",bought:214000,out:52000,ledger:[
+   ["05 May","Invoice","INV-2026-00190",52000]]},
+];
+const WORKERS=[
+ {n:"Murugan K.",ph:"98430 12211",batch:"B-1041",earned:96500,paid:88000},
+ {n:"Selvi R.",ph:"98652 44870",batch:"—",earned:84200,paid:84200},
+ {n:"Palanisamy V.",ph:"97878 90031",batch:"B-1043",earned:71800,paid:78000},
+ {n:"Kavitha M.",ph:"96296 55104",batch:"B-1044",earned:65400,paid:60000},
+ {n:"Arumugam S.",ph:"98946 71422",batch:"—",earned:78900,paid:72400},
+];
+const MATERIALS=[
+ {n:"Mulberry silk thread",t:"Silk",stock:"14.6 kg",avg:"₹4,150 / kg",worth:60590,low:false},
+ {n:"Gold zari (half-fine)",t:"Zari",stock:"1.8 kg",avg:"₹22,400 / kg",worth:40320,low:true},
+ {n:"Arakku dye",t:"Dye",stock:"3.2 L",avg:"₹860 / L",worth:2752,low:true},
+ {n:"Temple border rolls",t:"Border",stock:"48 m",avg:"₹210 / m",worth:10080,low:false},
+ {n:"Saree boxes",t:"Packing",stock:"120 pcs",avg:"₹38 / pc",worth:4560,low:false},
+ {n:"Woven labels",t:"Labels",stock:"400 pcs",avg:"₹6 / pc",worth:2400,low:false},
+];
+
+/* ═══════════ I18N ═══════════ */
+const T={en:{},ta:{
+ dashboard:"முகப்பு",sarees:"சேலை இருப்பு",production:"உற்பத்தி",orders:"ஆர்டர்கள்",buyers:"வாங்குபவர்கள்",workers:"தொழிலாளர்கள்",materials:"மூலப்பொருட்கள்",
+ vendor:"உரிமையாளர்",staff:"ஊழியர்",staffNote:"ஊழியர் பார்வை — நிதி விவரம் மறைக்கப்பட்டது",
+ foot:"உள்நுழைவு: ரமேஷ் D. (ஊழியர்)<br>ERP டெமோ · மாதிரி தரவு",
+ revenue:"வருமானம் · ஜூன்",profit:"லாபம் · ஜூன்",outstanding:"பெற வேண்டியவை",stock:"இருப்பில் சேலைகள்",
+ vsMay:"மே மாதத்துடன்",margin:"லாப சதவீதம்",over60:"60 நாட்களுக்கு மேல்",atCost:"அசல் விலையில்",reservedL:"ஒதுக்கப்பட்டவை",
+ pendingB:"தறியில் உள்ள பேட்ச்கள்",overdueL:"தாமதம்",toDispatch:"அனுப்ப வேண்டிய ஆர்டர்கள்",sareesL:"சேலைகள்",lowStock:"குறைந்த இருப்பு",zariLow:"ஜரி & சாயம் குறைவாக உள்ளது",
+ revTrend:"வருமானம் & லாபம் — 6 மாதங்கள்",revenueL:"வருமானம்",profitL:"லாபம்",stockMix:"சேலை இருப்பு நிலை",
+ inStock:"இருப்பில்",reserved:"ஒதுக்கப்பட்டது",soldMo:"இம்மாத விற்பனை",damaged:"சேதம்",
+ alerts:"கவனம் தேவை",aging:"பெறவேண்டியவை — காலவாரியாக",
+ al1:"பேட்ச் 5 நாட்கள் தாமதம் (10-இல் 7 வந்தது)",al2:"தங்க ஜரி 1.8 கிலோ — 2 கிலோ வரம்பை விட குறைவு",al3:"₹52,000 — 63 நாட்களாக நிலுவை",al4:"3 நாட்களில் டெலிவரி, 6-இல் 0 பேக் ஆனது",
+ fgInv:"முடிக்கப்பட்ட சேலை இருப்பு",fgSub:"எந்த சேலையையும் தட்டவும் — தறி முதல் வாங்குபவர் வரை பயணம்",
+ prodB:"உற்பத்தி பேட்ச்கள்",prodSub:"சேலைகள் கொஞ்சம் கொஞ்சமாக வரும் — வந்தவுடன் பெறவும்",newBatch:"புதிய பேட்ச்",
+ buyerOrders:"வாங்குபவர் ஆர்டர்கள்",orderSub:"பகுதி டிஸ்பாட்ச் உண்டு — ஒவ்வொன்றுக்கும் தனி இன்வாய்ஸ்",newOrder:"புதிய ஆர்டர்",
+ buyers2:"வாங்குபவர்கள்",buyerSub:"வாங்குபவரை தட்டினால் லெட்ஜர் — இன்வாய்ஸ், பணம், இருப்பு",addBuyer:"வாங்குபவர் சேர்",
+ workerSub:"கூலி லெட்ஜர் — சேலை வந்ததும் கூலி, அட்வான்ஸ் கணக்கு",addWorker:"தொழிலாளர் சேர்",
+ rawMat:"மூலப்பொருட்கள்",matSub:"சராசரி விலை முறை · வரம்புக்கு கீழ் எச்சரிக்கை",newPurchase:"கொள்முதல் பதிவு",
+ thTag:"டேக்",thDesign:"டிசைன்",thColor:"நிறம்",thWorker:"தொழிலாளர்",thRecd:"பெற்ற தேதி",thStatus:"நிலை",thBatch:"பேட்ச்",thDue:"கெடு",thProgress:"பெற்றது / எதிர்பார்ப்பு",thMat:"பொருள் செலவு",
+ thOrder:"ஆர்டர்",thBuyer:"வாங்குபவர்",thDate:"தேதி",thItems:"அனுப்பியது / மொத்தம்",thValue:"மதிப்பு",thCity:"ஊர்",thTerms:"நிபந்தனை",thBought:"வாங்கியது (ஆண்டு)",thOut:"நிலுவை",
+ thPhone:"தொலைபேசி",thActive:"நடப்பு பேட்ச்",thEarned:"சம்பாதித்தது",thPaid:"கொடுத்தது",thBalance:"இருப்பு",thMaterial:"பொருள்",thType:"வகை",thStock2:"இருப்பு",thAvg:"சராசரி விலை",thWorth:"இருப்பு மதிப்பு",
+ all:"அனைத்தும்",stStock:"இருப்பில்",stReserved:"ஒதுக்கம்",stSold:"விற்றது",stDamaged:"சேதம்",
+ receive1:"+1 பெறு",closeB:"பேட்ச் முடி",ledgerBtn:"லெட்ஜர்",recordPay:"பணம் பதிவு",
+ bDone:"முடிந்தது",bOver:"தாமதம்",bLoom:"தறியில்",bDeliv:"டெலிவரி ஆனது",bPart:"பகுதி அனுப்பப்பட்டது",bPend:"நிலுவையில்",bLow:"குறைந்த இருப்பு",bOk:"சரி",
+ jWoven:"நெய்தவர்",jRecd:"பெறப்பட்டது",jRecdSub:"லேபிள் அச்சிடப்பட்டது",jSold:"விற்று அனுப்பப்பட்டது",jRes:"ஒதுக்கப்பட்டது",jHeld:"இதற்காக:",jDam:"சேதம் எனக் குறிக்கப்பட்டது",jDamSub:"செலவு உற்பத்தி இழப்பில் சேர்க்கப்பட்டது",jShelf:"கடையில் இருப்பு",jShelfSub:"ஆர்டர்களுக்கு தயார்",
+ cMat:"பொருள் செலவு (பேட்ச் ÷ எதிர்பார்ப்பு)",cLab:"கூலி (ஒரு சேலைக்கு)",cPack:"பேக்கிங்",cTot:"மொத்த செலவு",cSold:"விற்ற விலை",cProfit:"இந்த சேலையின் லாபம்",vNote:"செலவு & லாபம் உரிமையாளருக்கு மட்டும் தெரியும்.",
+ ledOut:"நிலுவை",lDate:"தேதி",lEntry:"பதிவு",lAmt:"தொகை",lBal:"இருப்பு",lTerms:"நிபந்தனை",
+}};
+T.en={dashboard:"Dashboard",sarees:"Sarees",production:"Production",orders:"Orders",buyers:"Buyers",workers:"Workers",materials:"Materials",all:"All",stStock:"In stock",stReserved:"Reserved",stSold:"Sold",stDamaged:"Damaged",receive1:"+1 receive",closeB:"Close batch",ledgerBtn:"Ledger",recordPay:"Record payment",buyers2:"Buyers",
+ bDone:"Completed",bOver:"Overdue",bLoom:"With loom",bDeliv:"Delivered",bPart:"Partially dispatched",bPend:"Pending",bLow:"Low stock",bOk:"OK",
+ jWoven:"Woven by",jRecd:"Received",jRecdSub:"label printed on receipt",jSold:"Sold &amp; dispatched",jRes:"Reserved",jHeld:"Held for",jDam:"Marked damaged",jDamSub:"Cost written off to Production Loss",jShelf:"On the shelf",jShelfSub:"Available for orders",
+ cMat:"Material (batch ÷ expected)",cLab:"Labor (wage/saree)",cPack:"Packing",cTot:"Total cost",cSold:"Sold for",cProfit:"Profit on this saree",vNote:"Cost &amp; profit are visible to the vendor account only.",
+ ledOut:"Outstanding",lDate:"Date",lEntry:"Entry",lAmt:"Amount",lBal:"Balance",lTerms:"terms"};
+let lang="en";
+const tr=k=>{const d=T[lang][k];return d!==undefined?d:(T.en[k]!==undefined?T.en[k]:null)};
+
+/* ═══════════ HELPERS ═══════════ */
+const INR=n=>"₹"+n.toLocaleString("en-IN");
+const $=s=>document.querySelector(s);
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;$("#toasts").appendChild(t);setTimeout(()=>t.remove(),2600)}
+function qrSvg(seed,size){let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))>>>0;let cells="";const n=9,cs=size/n;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){h=(h*1103515245+12345)>>>0;const corner=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5);
+  if(corner?((x%2===0)!==(y%2===0)):(h%5<2))cells+=`<rect x="${x*cs}" y="${y*cs}" width="${cs}" height="${cs}"/>`}
+ return `<svg class="qr" width="${size+10}" height="${size+10}" viewBox="-5 -5 ${size+10} ${size+10}" fill="#3A2A30" aria-hidden="true">${cells}</svg>`}
+const stBadge=s=>({stock:`<span class="badge b-stock">${tr("stStock")}</span>`,reserved:`<span class="badge b-reserved">${tr("stReserved")}</span>`,sold:`<span class="badge b-sold">${tr("stSold")}</span>`,damaged:`<span class="badge b-damaged">${tr("stDamaged")}</span>`}[s]);
+
+/* ═══════════ NAV / ROUTER ═══════════ */
+const PAGES=[["dashboard","M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"],["sarees","M4 5h16v4H4zM4 9l2 10h12l2-10M9 13h6"],["production","M12 3v3M5.6 5.6l2.1 2.1M3 12h3M5.6 18.4l2.1-2.1M12 18v3M18.4 18.4l-2.1-2.1M18 12h3M18.4 5.6l-2.1 2.1M12 9a3 3 0 100 6 3 3 0 000-6"],["orders","M6 4h12l1 5H5zM5 9h14v11H5zM9 13h6"],["buyers","M4 20v-1a5 5 0 015-5h6a5 5 0 015 5v1M12 11a4 4 0 100-8 4 4 0 000 8"],["workers","M3 20v-1a4 4 0 014-4h3M14 20v-1a4 4 0 014-4h0M8.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M17 12a3 3 0 100-6 3 3 0 000 6"],["materials","M12 3l9 5-9 5-9-5 9-5zM3 8v8l9 5 9-5V8M12 13v8"]];
+function buildNav(){$("#nav").innerHTML=PAGES.map(([id,ic],i)=>`<button data-pg="${id}" class="${i===0?"active":""}"><svg viewBox="0 0 24 24"><path d="${ic}"/></svg><span>${tr(id)}</span></button>`).join("");
+ $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.pg))}
+function go(pg){document.querySelectorAll(".content").forEach(c=>c.classList.toggle("visible",c.id==="pg-"+pg));
+ $("#nav").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.pg===pg));
+ $("#pageTitle").textContent=tr(pg);$("#sidebar").classList.remove("open");window.scrollTo({top:0})}
+const isMobile=()=>matchMedia("(max-width:860px)").matches;
+$("#burger").onclick=()=>{isMobile()?$("#sidebar").classList.toggle("open"):document.querySelector(".app").classList.toggle("collapsed")};
+$("#sideClose").onclick=()=>{isMobile()?$("#sidebar").classList.remove("open"):document.querySelector(".app").classList.add("collapsed")};
+
+/* ═══════════ RENDERERS ═══════════ */
+let sareeFilter="all";
+function renderSarees(){
+ const F=[["all",tr("all")],["stock",tr("stStock")],["reserved",tr("stReserved")],["sold",tr("stSold")],["damaged",tr("stDamaged")]];
+ $("#sareeFilters").innerHTML=F.map(([v,l])=>`<button data-f="${v}" class="${sareeFilter===v?"on":""}">${l}</button>`).join("");
+ $("#sareeFilters").querySelectorAll("button").forEach(b=>b.onclick=()=>{sareeFilter=b.dataset.f;renderSarees()});
+ $("#sareeTbl tbody").innerHTML=SAREES.filter(s=>sareeFilter==="all"||s.st===sareeFilter).map((s,i)=>{const[cn,hex]=COLORS[s.c];
+  return `<tr class="rowbtn" data-tag="${s.tag}" tabindex="0"><td><span class="tag-chip">${qrSvg(s.tag,20)}${s.tag}</span></td>
+  <td>${s.d} <span class="mut">${DESIGNS[s.d]}</span></td><td><span class="swatch" style="background:${hex}"></span>${cn}</td>
+  <td>${s.w}</td><td class="mut">${s.date}</td><td>${stBadge(s.st)}</td></tr>`}).join("");
+ $("#sareeTbl tbody").querySelectorAll("tr").forEach(r=>{const open=()=>traceModal(r.dataset.tag);r.onclick=open;r.onkeydown=e=>{if(e.key==="Enter")open()}})}
+
+function renderBatches(){
+ $("#batchTbl tbody").innerHTML=BATCHES.map(b=>{const pct=Math.round(b.rec/b.exp*100);
+  const badge=b.st==="done"?`<span class="badge b-done">${tr("bDone")}</span>`:b.st==="overdue"?`<span class="badge b-overdue">${tr("bOver")}</span>`:`<span class="badge b-open">${tr("bLoom")}</span>`;
+  const act=b.st==="done"?"":`<button class="btn btn-o btn-s" data-rec="${b.id}">${tr("receive1")}</button> <button class="btn btn-o btn-s" data-close="${b.id}">${tr("closeB")}</button>`;
+  return `<tr><td><b>${b.id}</b></td><td>${b.w}</td><td>${b.d} <span class="mut">${DESIGNS[b.d]}</span></td><td class="mut">${b.due}</td>
+  <td><div style="display:flex;align-items:center;gap:10px"><div class="prog"><i style="width:${pct}%"></i></div><span class="num mut">${b.rec}/${b.exp}</span></div></td>
+  <td class="fin num">${INR(b.mat)} <span class="mut">${INR(Math.round(b.mat/b.exp))}/saree</span></td><td>${badge}</td><td style="white-space:nowrap">${act}</td></tr>`}).join("");
+ $("#batchTbl tbody").querySelectorAll("[data-rec]").forEach(btn=>btn.onclick=()=>{const b=BATCHES.find(x=>x.id===btn.dataset.rec);
+  if(b.rec>=b.exp){toast("All expected sarees already received");return}
+  b.rec++;const tag="SR-000"+(233+SAREES.length);
+  SAREES.unshift({tag,d:b.d,c:"BGRED001",w:b.w,b:b.id,date:"Today",st:"stock",cost:Math.round(b.mat/b.exp)});
+  toast(`${tag} received → label printed · ${b.rec}/${b.exp}`);renderBatches();renderSarees()});
+ $("#batchTbl tbody").querySelectorAll("[data-close]").forEach(btn=>btn.onclick=()=>{const b=BATCHES.find(x=>x.id===btn.dataset.close);
+  b.st="done";const short=b.exp-b.rec;
+  toast(short>0?`${b.id} closed · ${INR(short*Math.round(b.mat/b.exp))} booked to Production Loss`:`${b.id} closed · wages settled`);
+  renderBatches()})}
+
+function renderOrders(){
+ $("#orderTbl tbody").innerHTML=ORDERS.map(o=>{const pct=Math.round(o.disp/o.qty*100);
+  const badge=o.st==="done"?`<span class="badge b-done">${tr("bDeliv")}</span>`:o.st==="partial"?`<span class="badge b-partial">${tr("bPart")}</span>`:`<span class="badge b-open">${tr("bPend")}</span>`;
+  return `<tr><td><b>${o.id}</b></td><td>${o.buyer}</td><td class="mut">${o.date}</td>
+  <td><div style="display:flex;align-items:center;gap:10px"><div class="prog teal"><i style="width:${pct}%"></i></div><span class="num mut">${o.disp}/${o.qty}</span></div></td>
+  <td class="num">${INR(o.val)}</td><td>${badge}</td></tr>`}).join("")}
+
+function renderBuyers(){
+ $("#buyerTbl tbody").innerHTML=BUYERS.map((b,i)=>`<tr class="rowbtn" data-b="${i}" tabindex="0"><td><b>${b.n}</b></td><td class="mut">${b.city}</td><td class="mut">${b.terms}</td>
+ <td class="fin num">${INR(b.bought)}</td><td class="num" style="color:${b.out>0?"var(--red)":"var(--green)"}">${INR(b.out)}</td>
+ <td><button class="btn btn-o btn-s">${tr("ledgerBtn")} →</button></td></tr>`).join("");
+ $("#buyerTbl tbody").querySelectorAll("tr").forEach(r=>{const open=()=>ledgerModal(+r.dataset.b);r.onclick=open;r.onkeydown=e=>{if(e.key==="Enter")open()}})}
+
+function renderWorkers(){
+ $("#workerTbl tbody").innerHTML=WORKERS.map(w=>{const bal=w.earned-w.paid;
+  return `<tr><td><b>${w.n}</b></td><td class="mut num">${w.ph}</td><td>${w.batch}</td><td class="num">${INR(w.earned)}</td><td class="num">${INR(w.paid)}</td>
+  <td class="num" style="font-weight:800;color:${bal<0?"var(--amber)":bal>0?"var(--peacock)":"var(--green)"}">${bal<0?"− "+INR(-bal)+" adv":INR(bal)}</td></tr>`}).join("")}
+
+function renderMaterials(){
+ $("#matTbl tbody").innerHTML=MATERIALS.map(m=>`<tr><td><b>${m.n}</b></td><td class="mut">${m.t}</td><td class="num">${m.stock}</td>
+ <td class="fin num">${m.avg}</td><td class="fin num">${INR(m.worth)}</td>
+ <td>${m.low?`<span class="badge b-overdue">${tr("bLow")}</span>`:`<span class="badge b-stock">${tr("bOk")}</span>`}</td></tr>`).join("")}
+
+/* charts */
+function renderCharts(){
+ const rev=[318,362,295,401,430,482],prof=[64,81,58,92,101,112],mo=["Jan","Feb","Mar","Apr","May","Jun"],max=520,W=460,H=170,bw=26,gap=(W-6*2*bw-40)/5;
+ let bars="";mo.forEach((m,i)=>{const x=20+i*(2*bw+gap),rh=rev[i]/max*130,ph=prof[i]/max*130;
+  bars+=`<rect x="${x}" y="${150-rh}" width="${bw}" height="${rh}" rx="5" fill="var(--arakku)"/><rect x="${x+bw+4}" y="${150-ph}" width="${bw}" height="${ph}" rx="5" fill="var(--gold)"/>
+  <text x="${x+bw+2}" y="${166}" font-size="10.5" font-weight="700" fill="#83757A" text-anchor="middle">${m}</text>`});
+ $("#barChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Revenue and profit chart"><line x1="14" y1="150" x2="${W-10}" y2="150" stroke="#E9E1D8"/>${bars}</svg>`;
+ const seg=[[33,"var(--green)"],[5,"var(--amber)"],[21,"var(--peacock)"],[1,"var(--red)"]],tot=60,R=52,C=2*Math.PI*R;let off=0,arcs="";
+ seg.forEach(([v,c])=>{const l=v/tot*C;arcs+=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${c}" stroke-width="22" stroke-dasharray="${l-3} ${C-l+3}" stroke-dashoffset="${-off}" />`;off+=l});
+ $("#donut").innerHTML=`<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Stock status donut">${arcs}<text x="70" y="66" text-anchor="middle" font-family="Fraunces,serif" font-size="26" font-weight="700" fill="#291A1F">60</text><text x="70" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#83757A">SAREES</text></svg>`;
+ const ag=[["0–30 days",134400,.72,"var(--green)"],["31–60 days",0,.0,"var(--amber)"],["60+ days",52000,.28,"var(--red)"]];
+ $("#aging").innerHTML=ag.map(([l,v,p,c])=>`<div><div style="display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;margin-bottom:5px"><span>${l}</span><span class="num">${INR(v)}</span></div><div class="prog"><i style="width:${p*100}%;background:${c}"></i></div></div>`).join("")}
+
+/* ═══════════ MODALS ═══════════ */
+function openModal(title,html){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=html;$("#overlay").classList.add("open")}
+$("#modalX").onclick=()=>$("#overlay").classList.remove("open");
+$("#overlay").onclick=e=>{if(e.target.id==="overlay")$("#overlay").classList.remove("open")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#overlay").classList.remove("open")});
+
+function traceModal(tag){const s=SAREES.find(x=>x.tag===tag);const[cn,hex]=COLORS[s.c];
+ const labor=1200,pack=60,total=s.cost+labor+pack;
+ let sale=s.st==="sold"?`<div class="jstep"><b>${tr("jSold")}</b>${s.buyer} · ${s.inv} · ${s.disp}</div>`:
+  s.st==="reserved"?`<div class="jstep"><b>${tr("jRes")}</b>${tr("jHeld")} ${s.order}</div>`:
+  s.st==="damaged"?`<div class="jstep"><b>${tr("jDam")}</b>${tr("jDamSub")}</div>`:
+  `<div class="jstep"><b>${tr("jShelf")}</b>${tr("jShelfSub")}</div>`;
+ let fin="";
+ if(s.st==="sold")fin=`<div class="profit-line fin"><span>${tr("cProfit")}</span><span class="num">${INR(s.price-total)} · ${Math.round((s.price-total)/s.price*100)}%</span></div>`;
+ openModal(tag,`
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+   ${qrSvg(tag,74)}
+   <div><div style="font-weight:800">${s.d} — ${DESIGNS[s.d]}</div>
+   <div class="mut" style="margin-top:3px"><span class="swatch" style="background:${hex}"></span>${cn} (${s.c})</div>
+   <div style="margin-top:8px">${stBadge(s.st)}</div></div>
+  </div>
+  <div class="journey">
+   <div class="jstep"><b>${tr("jWoven")}</b>${s.w} · ${s.b}</div>
+   <div class="jstep"><b>${tr("jRecd")}</b>${s.date} · ${tr("jRecdSub")}</div>
+   ${sale}
+  </div>
+  <div class="costbox fin">
+   <div class="row"><span>${tr("cMat")}</span><span class="num">${INR(s.cost)}</span></div>
+   <div class="row"><span>${tr("cLab")}</span><span class="num">${INR(labor)}</span></div>
+   <div class="row"><span>${tr("cPack")}</span><span class="num">${INR(pack)}</span></div>
+   <div class="row total"><span>${tr("cTot")}</span><span class="num">${INR(total)}</span></div>
+   ${s.st==="sold"?`<div class="row"><span>${tr("cSold")}</span><span class="num">${INR(s.price)}</span></div>`:""}
+  </div>${fin}
+  <div class="staff-only mut" style="font-size:.78rem">${tr("vNote")}</div>`)}
+
+function ledgerModal(i){const b=BUYERS[i];let bal=0;
+ const rows=b.ledger.map(([d,ty,ref,amt])=>{bal+=Math.abs(amt)*(ty.startsWith("Invoice")?1:-1);
+  return `<tr><td class="mut">${d}</td><td>${ty}<div class="mut">${ref}</div></td>
+  <td class="num" style="text-align:right;color:${ty.startsWith("Invoice")?"var(--ink)":"var(--green)"}">${ty.startsWith("Invoice")?"":"− "}${INR(Math.abs(amt))}</td>
+  <td class="num" style="text-align:right;font-weight:800">${INR(bal)}</td></tr>`}).join("");
+ openModal(b.n,`
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+   <div class="mut">${b.city} · ${b.terms} ${tr("lTerms")}</div>
+   <div style="font-weight:800;color:${b.out>0?"var(--red)":"var(--green)"}">${tr("ledOut")}: <span class="num">${INR(b.out)}</span></div>
+  </div>
+  <div class="tbl-wrap" style="box-shadow:none"><table style="min-width:0"><thead><tr><th>${tr("lDate")}</th><th>${tr("lEntry")}</th><th style="text-align:right">${tr("lAmt")}</th><th style="text-align:right">${tr("lBal")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   <button class="btn btn-p" id="payBtn">${tr("recordPay")}</button>
+  </div>`);
+ $("#payBtn").onclick=()=>{if(b.out<=0){toast("No outstanding balance");return}
+  const amt=Math.min(25000,b.out);b.out-=amt;b.ledger.push(["Today","Payment · UPI","PAY-0"+(360+i),-amt]);
+  toast(`${INR(amt)} received — allocated to oldest invoice`);renderBuyers();ledgerModal(i)}}
+
+/* ═══════════ ADD / CREATE FORMS ═══════════ */
+function field(label,html,full){return `<div class="field${full?" full":""}"><label>${label}</label>${html}</div>`}
+function nextId(arr,prefix){let max=0;arr.forEach(x=>{const m=/(\d+)$/.exec(x.id);if(m)max=Math.max(max,+m[1])});return prefix+(max+1)}
+
+function openBatchModal(){
+ const workerOpts=WORKERS.map(w=>`<option value="${w.n}">${w.n}</option>`).join("");
+ const designOpts=Object.entries(DESIGNS).map(([k,v])=>`<option value="${k}">${k} — ${v}</option>`).join("");
+ openModal("Issue new batch",`
+  <div class="form-grid">
+   ${field("Worker",`<select id="f-worker">${workerOpts}</select>`)}
+   ${field("Design",`<select id="f-design">${designOpts}</select>`)}
+   ${field("Due date",`<input id="f-due" type="text" placeholder="e.g. 20 Jul">`)}
+   ${field("Expected sarees",`<input id="f-exp" type="number" min="1" value="10">`)}
+   ${field("Material cost",`<input id="f-mat" type="number" min="0" value="50000">`,true)}
+  </div>
+  <div class="modal-foot">
+   <button class="btn btn-o" id="mCancel">Cancel</button>
+   <button class="btn btn-p" id="mSave">Issue batch</button>
+  </div>`);
+ $("#mCancel").onclick=()=>$("#overlay").classList.remove("open");
+ $("#mSave").onclick=()=>{
+  const w=$("#f-worker").value,d=$("#f-design").value,due=$("#f-due").value.trim(),exp=+$("#f-exp").value,mat=+$("#f-mat").value;
+  if(!w||!d||!due||!(exp>0)||!(mat>=0)){toast("Please fill in all fields");return}
+  const id=nextId(BATCHES,"B-");
+  BATCHES.push({id,w,d,due,exp,rec:0,mat,st:"open"});
+  toast(`${id} issued to ${w}`);
+  if(typeof logAct==="function")logAct("production","Batch issued",`${id} → ${w} · ${d} · materials worth ${INR(mat)}`);
+  $("#overlay").classList.remove("open");renderBatches()}}
+
+function openOrderModal(){
+ const buyerOpts=BUYERS.map(b=>`<option value="${b.n}">${b.n}</option>`).join("");
+ openModal("New order",`
+  <div class="form-grid">
+   ${field("Buyer",`<select id="f-buyer">${buyerOpts}</select>`)}
+   ${field("Order date",`<input id="f-date" type="text" placeholder="e.g. 07 Jul">`)}
+   ${field("Quantity ordered",`<input id="f-qty" type="number" min="1" value="1">`)}
+   ${field("Value",`<input id="f-val" type="number" min="0" value="0">`)}
+  </div>
+  <div class="modal-foot">
+   <button class="btn btn-o" id="mCancel">Cancel</button>
+   <button class="btn btn-p" id="mSave">Create order</button>
+  </div>`);
+ $("#mCancel").onclick=()=>$("#overlay").classList.remove("open");
+ $("#mSave").onclick=()=>{
+  const buyer=$("#f-buyer").value,date=$("#f-date").value.trim(),qty=+$("#f-qty").value,val=+$("#f-val").value;
+  if(!buyer||!date||!(qty>0)||!(val>=0)){toast("Please fill in all fields");return}
+  const id=nextId(ORDERS,"ORD-");
+  ORDERS.push({id,buyer,date,qty,disp:0,val,st:"open"});
+  toast(`${id} created for ${buyer}`);
+  if(typeof logAct==="function")logAct("sales","Order created",`${id} · ${buyer} · ${qty} sarees · ${INR(val)}`);
+  $("#overlay").classList.remove("open");renderOrders()}}
+
+function openBuyerModal(){
+ openModal("Add buyer",`
+  <div class="form-grid">
+   ${field("Name",`<input id="f-name" type="text" placeholder="e.g. Kaveri Fabrics">`,true)}
+   ${field("City",`<input id="f-city" type="text" placeholder="e.g. Coimbatore">`)}
+   ${field("Terms",`<input id="f-terms" type="text" placeholder="e.g. 30 days">`)}
+   ${field("Bought this year",`<input id="f-bought" type="number" min="0" value="0">`)}
+   ${field("Outstanding",`<input id="f-out" type="number" min="0" value="0">`)}
+  </div>
+  <div class="modal-foot">
+   <button class="btn btn-o" id="mCancel">Cancel</button>
+   <button class="btn btn-p" id="mSave">Add buyer</button>
+  </div>`);
+ $("#mCancel").onclick=()=>$("#overlay").classList.remove("open");
+ $("#mSave").onclick=()=>{
+  const n=$("#f-name").value.trim(),city=$("#f-city").value.trim(),terms=$("#f-terms").value.trim(),bought=+$("#f-bought").value,out=+$("#f-out").value;
+  if(!n||!city||!terms){toast("Please fill in all fields");return}
+  BUYERS.push({n,city,terms,bought,out,ledger:[]});
+  toast(`${n} added`);
+  if(typeof logAct==="function")logAct("master","Buyer added",`${n} · ${city} · ${terms} terms`);
+  $("#overlay").classList.remove("open");renderBuyers()}}
+
+function openWorkerModal(){
+ const batchOpts=`<option value="—">—</option>`+BATCHES.filter(b=>b.st!=="done").map(b=>`<option value="${b.id}">${b.id}</option>`).join("");
+ openModal("Add worker",`
+  <div class="form-grid">
+   ${field("Name",`<input id="f-name" type="text" placeholder="e.g. Selvi R.">`,true)}
+   ${field("Phone",`<input id="f-phone" type="text" placeholder="e.g. 98765 43210">`)}
+   ${field("Active batch",`<select id="f-batch">${batchOpts}</select>`)}
+   ${field("Earned this year",`<input id="f-earned" type="number" min="0" value="0">`)}
+   ${field("Paid",`<input id="f-paid" type="number" min="0" value="0">`)}
+  </div>
+  <div class="modal-foot">
+   <button class="btn btn-o" id="mCancel">Cancel</button>
+   <button class="btn btn-p" id="mSave">Add worker</button>
+  </div>`);
+ $("#mCancel").onclick=()=>$("#overlay").classList.remove("open");
+ $("#mSave").onclick=()=>{
+  const n=$("#f-name").value.trim(),ph=$("#f-phone").value.trim(),batch=$("#f-batch").value,earned=+$("#f-earned").value,paid=+$("#f-paid").value;
+  if(!n||!ph){toast("Please fill in all fields");return}
+  WORKERS.push({n,ph,batch,earned,paid});
+  toast(`${n} added`);
+  if(typeof logAct==="function")logAct("master","Worker added",`${n} · ${ph}`);
+  $("#overlay").classList.remove("open");renderWorkers()}}
+
+function openMaterialModal(){
+ openModal("Record purchase",`
+  <div class="form-grid">
+   ${field("Material",`<input id="f-name" type="text" placeholder="e.g. Mulberry silk thread">`,true)}
+   ${field("Type",`<input id="f-type" type="text" placeholder="e.g. Silk">`)}
+   ${field("Quantity",`<input id="f-qty" type="number" min="0" step="0.1" value="1">`)}
+   ${field("Unit",`<input id="f-unit" type="text" placeholder="e.g. kg" value="kg">`)}
+   ${field("Cost per unit",`<input id="f-cost" type="number" min="0" value="0">`)}
+   ${field("Mark as low stock",`<input id="f-low" type="checkbox">`)}
+  </div>
+  <div class="modal-foot">
+   <button class="btn btn-o" id="mCancel">Cancel</button>
+   <button class="btn btn-p" id="mSave">Record purchase</button>
+  </div>`);
+ $("#mCancel").onclick=()=>$("#overlay").classList.remove("open");
+ $("#mSave").onclick=()=>{
+  const n=$("#f-name").value.trim(),t=$("#f-type").value.trim(),qty=+$("#f-qty").value,unit=$("#f-unit").value.trim()||"kg",cost=+$("#f-cost").value,low=$("#f-low").checked;
+  if(!n||!t||!(qty>0)||!(cost>=0)){toast("Please fill in all fields");return}
+  const worth=Math.round(qty*cost);
+  MATERIALS.push({n,t,stock:`${qty} ${unit}`,avg:`₹${cost.toLocaleString("en-IN")} / ${unit}`,worth,low});
+  toast(`${n} purchase recorded`);
+  if(typeof logAct==="function")logAct("inventory","Purchase recorded",`${n} ${qty} ${unit} @ ₹${cost.toLocaleString("en-IN")}/${unit}`);
+  $("#overlay").classList.remove("open");renderMaterials()}}
+
+$("#btnNewBatch").onclick=openBatchModal;
+$("#btnNewOrder").onclick=openOrderModal;
+$("#btnAddBuyer").onclick=openBuyerModal;
+$("#btnAddWorker").onclick=openWorkerModal;
+$("#btnNewPurchase").onclick=openMaterialModal;
+
+/* ═══════════ ROLE & LANGUAGE ═══════════ */
+$("#langEn").onclick=()=>setLang("en");$("#langTa").onclick=()=>setLang("ta");
+function setLang(l){lang=l;document.body.classList.toggle("ta",l==="ta");
+ $("#langEn").classList.toggle("on",l==="en");$("#langTa").classList.toggle("on",l==="ta");
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const v=tr(el.dataset.i18n);if(v!==null)el.innerHTML=v});
+ buildNav();const active=document.querySelector(".content.visible").id.replace("pg-","");go(active);
+ renderAll()}
+
+/* ═══════════ INIT ═══════════ */
+function renderAll(){renderSarees();renderBatches();renderOrders();renderBuyers();renderWorkers();renderMaterials()}
+document.querySelectorAll("[data-i18n]").forEach(el=>{if(T.en[el.dataset.i18n]===undefined)T.en[el.dataset.i18n]=el.innerHTML});
+buildNav();renderAll();renderCharts();
+</script>
+</body>
+</html>
